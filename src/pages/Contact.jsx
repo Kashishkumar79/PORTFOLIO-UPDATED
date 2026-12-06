@@ -2,17 +2,41 @@ import { useState } from "react";
 import { profile } from "../data.js";
 import { GithubIcon, LinkedinIcon, MailIcon, InstagramIcon, PinIcon } from "../components/Icons.jsx";
 
+// 1) Go to formspree.io, sign up, create a form, and paste its endpoint here.
+//    It looks like: https://formspree.io/f/xabcdwyz
+//    Submissions will be emailed to the address you use on Formspree.
+const FORM_ENDPOINT = "https://formspree.io/f/xgayeygn";
+
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState("idle"); // idle | sending | success | error
 
   const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
-    // Connect this to EmailJS or Formspree when you're ready
-    setSent(true);
+    setStatus("sending");
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (!res.ok) throw new Error("Request failed");
+      setStatus("success");
+      setForm({ name: "", email: "", subject: "", message: "" });
+    } catch {
+      setStatus("error");
+    }
+    setTimeout(() => setStatus("idle"), 4000);
   };
+
+  const buttonText = {
+    idle: "Send Message",
+    sending: "Sending...",
+    success: "Message sent!",
+    error: "Failed, try again",
+  }[status];
 
   return (
     <section className="contact">
@@ -72,7 +96,9 @@ export default function Contact() {
             <textarea name="message" rows="6" placeholder="Write your message..." value={form.message} onChange={onChange} required />
           </label>
 
-          <button className="btn primary send-btn" type="submit">{sent ? "Message noted, thanks!" : "Send Message"}</button>
+          <button className="btn primary send-btn" type="submit" disabled={status === "sending"}>
+            {buttonText}
+          </button>
         </form>
       </div>
     </section>
