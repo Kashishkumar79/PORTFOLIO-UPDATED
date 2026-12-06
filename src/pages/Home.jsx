@@ -1,34 +1,15 @@
-import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { profile, projects } from "../data.js";
 import { MailIcon, ArrowIcon } from "../components/Icons.jsx";
+import Carousel from "../components/Carousel.jsx";
 
-// Two featured projects for the home page (the ones with screenshots)
+// Two featured projects (the ones with screenshots)
 const featured = projects.filter((p) => p.image).slice(0, 2);
-
-function Carousel({ children }) {
-  const trackRef = useRef(null);
-  const scrollBy = (dir) => {
-    const el = trackRef.current;
-    el.scrollBy({ left: dir * el.clientWidth * 0.9, behavior: "smooth" });
-  };
-  return (
-    <div className="carousel">
-      <button className="carousel-btn prev" onClick={() => scrollBy(-1)} aria-label="Previous">
-        <ArrowIcon style={{ transform: "rotate(180deg)" }} />
-      </button>
-      <div className="carousel-track" ref={trackRef}>{children}</div>
-      <button className="carousel-btn next" onClick={() => scrollBy(1)} aria-label="Next">
-        <ArrowIcon />
-      </button>
-    </div>
-  );
-}
 
 export default function Home() {
   return (
     <>
-      <section className="home">
+      <section className="home full-screen">
         <p className="eyebrow">{profile.location}</p>
         <h1 className="hero-title">
           Hi, I'm <span className="accent-text">{profile.name}</span>.
@@ -36,11 +17,11 @@ export default function Home() {
         <p className="hero-sub">{profile.heroLine}</p>
         <div className="hero-actions">
           <Link to="/projects" className="btn primary">View Projects</Link>
-          <Link to="/contact" className="btn ghost">Get in Touch</Link>
+          <a href="#highlights" className="btn ghost">Highlights</a>
         </div>
       </section>
 
-      <section className="home-work">
+      <section id="highlights" className="home-work">
         <div className="work-head">
           <h2>Highlights &amp; <span className="accent-text">Recent Work</span></h2>
         </div>
@@ -64,7 +45,7 @@ export default function Home() {
         </Carousel>
       </section>
 
-      <section className="cta">
+      <section className="cta full-screen">
         <h2>Let's Build <span className="accent-text">Something Together.</span></h2>
         <p className="muted">Have an idea or a project? I'm open for collaboration, freelance work, or anything meaningful.</p>
         <Link to="/contact" className="btn ghost cta-btn">

@@ -12,6 +12,8 @@ export default function Contact() {
     e.preventDefault();
     // Connect this to EmailJS or Formspree when you're ready
     setSent(true);
+    setForm({ name: "", email: "", subject: "", message: "" });
+    setTimeout(() => setSent(false), 3000);
   };
 
   return (
